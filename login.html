@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로그인 – 필필컴퍼니</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .auth-page { max-width: 420px; margin: 0 auto; padding: 80px 24px 100px; }
+    .auth-page h1 { font-family: 'Noto Serif KR', serif; font-size: 26px; color: var(--cream); text-align: center; margin-bottom: 36px; }
+    .auth-field { margin-bottom: 16px; }
+    .auth-field label { display: block; font-size: 12px; color: #888; margin-bottom: 6px; }
+    .auth-field input { width: 100%; background: var(--dark2); border: 1px solid var(--border); color: var(--cream); padding: 13px 14px; font-size: 14px; }
+    .auth-field input:focus { outline: none; border-color: var(--gold); }
+    .auth-submit { width: 100%; background: var(--gold); border: none; color: #000; padding: 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; margin-top: 8px; }
+    .auth-submit:hover { background: var(--gold-light); }
+    .auth-links { display: flex; justify-content: space-between; margin-top: 20px; font-size: 12px; color: #666; }
+    .auth-links a { color: #888; }
+    .auth-links a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+<div class="topbar"><span>정품 인증 보장 · 개인정보 안전 보호</span></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap"><img src="logo.png" alt="필필컴퍼니" class="logo-img" /></a>
+    <nav class="gnb">
+      <a href="category.html?cat=all">전체상품</a>
+      <a href="category.html?cat=bag">가방</a>
+      <a href="notice.html">공지사항</a>
+      <a href="contact.html">고객센터</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="icon-btn cart-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="auth-page">
+  <h1>로그인</h1>
+  <form id="loginForm">
+    <div class="auth-field">
+      <label>이메일</label>
+      <input type="email" id="loginEmail" required placeholder="[email protected]" />
+    </div>
+    <div class="auth-field">
+      <label>비밀번호</label>
+      <input type="password" id="loginPw" required placeholder="비밀번호" />
+    </div>
+    <button type="submit" class="auth-submit">로그인</button>
+  </form>
+  <div class="auth-links">
+    <a href="signup.html">회원가입</a>
+    <a href="contact.html">비밀번호를 잊으셨나요?</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner" style="grid-template-columns:1fr;">
+    <div class="footer-brand">
+      <img src="logo.png" alt="필필컴퍼니" class="footer-logo" />
+      <p class="footer-desc">최고의 퀄리티, 합리적인 가격 · 프리미엄 셀렉트 브랜드 스토어</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 필필컴퍼니 PREMIUM SELECT SHOP. All rights reserved.</p></div>
+</footer>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value;
+  localStorage.setItem('pp_user', JSON.stringify({ email }));
+  alert('로그인 되었습니다. (데모 기능 — 실제 인증 서버 연동 필요)');
+  location.href = 'mypage.html';
+});
+const cart = JSON.parse(localStorage.getItem('pp_cart') || '[]');
+const el = document.querySelector('.cart-count');
+if (el) el.textContent = cart.reduce((s,i)=>s+(i.qty||1),0);
+</script>
+</body>
+</html>

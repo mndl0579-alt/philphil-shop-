@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>장바구니 – 필필컴퍼니</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .cart-page { max-width: 1000px; margin: 0 auto; padding: 56px 24px 80px; }
+    .cart-page h1 { font-family: 'Noto Serif KR', serif; font-size: 28px; color: var(--cream); margin-bottom: 32px; }
+    .cart-table { width: 100%; border-collapse: collapse; }
+    .cart-table th { font-size: 11px; letter-spacing: 0.15em; color: #555; font-weight: 500; padding: 12px 0; border-bottom: 1px solid var(--border); text-align: left; }
+    .cart-table td { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; }
+    .cart-product-name { font-size: 14px; color: var(--cream); }
+    .cart-product-brand { font-size: 11px; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 4px; font-family: 'Cormorant Garamond', serif; }
+    .cart-price { font-size: 15px; color: var(--gold); font-family: 'Cormorant Garamond', serif; }
+    .cart-remove { background: none; border: 1px solid #333; color: #666; padding: 6px 12px; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+    .cart-remove:hover { border-color: #c00; color: #c00; }
+    .cart-summary { margin-top: 32px; text-align: right; }
+    .cart-total { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold); margin-bottom: 20px; }
+    .empty-cart { text-align: center; padding: 80px 0; color: #555; font-size: 14px; }
+    .empty-cart a { color: var(--gold); border-bottom: 1px solid var(--gold); }
+  </style>
+</head>
+<body>
+<div class="topbar"><span>정품 인증 보장 · 개인정보 안전 보호</span></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap"><img src="logo.png" alt="필필컴퍼니" class="logo-img" /></a>
+    <nav class="gnb">
+      <a href="category.html?cat=all">전체상품</a>
+      <a href="category.html?cat=bag">가방</a>
+      <a href="category.html?cat=shoes">신발</a>
+      <a href="category.html?cat=clothing">의류</a>
+      <a href="category.html?cat=watch">시계</a>
+      <a href="notice.html">공지사항</a>
+      <a href="contact.html">고객센터</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="icon-btn cart-btn" style="color:var(--gold)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="cart-page">
+  <h1>장바구니</h1>
+  <div id="cartContent"></div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner" style="grid-template-columns:1fr;">
+    <div class="footer-brand">
+      <img src="logo.png" alt="필필컴퍼니" class="footer-logo" />
+      <p class="footer-desc">최고의 퀄리티, 합리적인 가격 · 프리미엄 셀렉트 브랜드 스토어</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 필필컴퍼니 PREMIUM SELECT SHOP. All rights reserved.</p></div>
+</footer>
+
+<script>
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem('pp_cart') || '[]');
+  const content = document.getElementById('cartContent');
+  const countEl = document.querySelector('.cart-count');
+  const totalQty = cart.reduce((s, i) => s + (i.qty || 1), 0);
+  if (countEl) countEl.textContent = totalQty;
+
+  if (cart.length === 0) {
+    content.innerHTML = `<div class="empty-cart"><p>장바구니가 비어있습니다.</p><br/><a href="category.html?cat=all">쇼핑 계속하기</a></div>`;
+    return;
+  }
+
+  const rows = cart.map((item, idx) => `
+    <tr>
+      <td>
+        <p class="cart-product-brand">${item.brand || ''}</p>
+        <p class="cart-product-name">${item.name}</p>
+      </td>
+      <td>${item.qty || 1}</td>
+      <td class="cart-price">₩${item.price}</td>
+      <td><button class="cart-remove" data-idx="${idx}">삭제</button></td>
+    </tr>
+  `).join('');
+
+  content.innerHTML = `
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>상품</th><th>수량</th><th>가격</th><th></th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="cart-summary">
+      <p class="cart-total">총 ${totalQty}개 상품</p>
+      <a href="checkout.html" class="btn-more">주문/결제하기</a>
+    </div>
+  `;
+
+  document.querySelectorAll('.cart-remove').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cart.splice(parseInt(btn.dataset.idx), 1);
+      localStorage.setItem('pp_cart', JSON.stringify(cart));
+      renderCart();
+    });
+  });
+}
+renderCart();
+</script>
+</body>
+</html>

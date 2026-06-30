@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지 – 필필컴퍼니</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .my-page { max-width: 900px; margin: 0 auto; padding: 56px 24px 100px; }
+    .my-page h1 { font-family: 'Noto Serif KR', serif; font-size: 28px; color: var(--cream); margin-bottom: 28px; }
+    .my-summary { display: flex; gap: 16px; margin-bottom: 40px; }
+    .my-card { flex: 1; background: var(--dark2); border: 1px solid var(--border); padding: 24px; text-align: center; }
+    .my-card strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold); margin-bottom: 6px; }
+    .my-card span { font-size: 12px; color: #888; }
+    .my-section { margin-bottom: 36px; }
+    .my-section h2 { font-size: 15px; color: var(--cream); margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .my-info-row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 13px; color: #999; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .empty-msg { color: #555; font-size: 13px; padding: 20px 0; }
+    .logout-btn { font-size: 12px; color: #888; border: 1px solid #333; padding: 8px 16px; cursor: pointer; background: none; }
+    .logout-btn:hover { color: var(--gold); border-color: var(--gold); }
+  </style>
+</head>
+<body>
+<div class="topbar"><span>정품 인증 보장 · 개인정보 안전 보호</span></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap"><img src="logo.png" alt="필필컴퍼니" class="logo-img" /></a>
+    <nav class="gnb">
+      <a href="category.html?cat=all">전체상품</a>
+      <a href="category.html?cat=bag">가방</a>
+      <a href="notice.html">공지사항</a>
+      <a href="contact.html">고객센터</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="icon-btn cart-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="my-page">
+  <h1 id="myTitle">마이페이지</h1>
+
+  <div class="my-summary">
+    <div class="my-card"><strong>0</strong><span>주문중</span></div>
+    <div class="my-card"><strong>0</strong><span>배송중</span></div>
+    <div class="my-card"><strong>0</strong><span>배송완료</span></div>
+    <div class="my-card"><strong>0</strong><span>리뷰작성</span></div>
+  </div>
+
+  <div class="my-section">
+    <h2>회원 정보</h2>
+    <div id="userInfo"></div>
+  </div>
+
+  <div class="my-section">
+    <h2>주문 내역</h2>
+    <div class="empty-msg">주문 내역이 없습니다.</div>
+  </div>
+
+  <button class="logout-btn" id="logoutBtn">로그아웃</button>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner" style="grid-template-columns:1fr;">
+    <div class="footer-brand">
+      <img src="logo.png" alt="필필컴퍼니" class="footer-logo" />
+      <p class="footer-desc">최고의 퀄리티, 합리적인 가격 · 프리미엄 셀렉트 브랜드 스토어</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 필필컴퍼니 PREMIUM SELECT SHOP. All rights reserved.</p></div>
+</footer>
+
+<script>
+const user = JSON.parse(localStorage.getItem('pp_user') || 'null');
+const userInfo = document.getElementById('userInfo');
+if (user) {
+  document.getElementById('myTitle').textContent = `${user.name || user.email}님, 안녕하세요`;
+  userInfo.innerHTML = `
+    <div class="my-info-row"><span>이름</span><span>${user.name || '-'}</span></div>
+    <div class="my-info-row"><span>이메일</span><span>${user.email}</span></div>
+  `;
+} else {
+  userInfo.innerHTML = `<div class="empty-msg">로그인이 필요합니다. <a href="login.html" style="color:var(--gold)">로그인하기</a></div>`;
+}
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem('pp_user');
+  location.href = 'index.html';
+});
+const cart = JSON.parse(localStorage.getItem('pp_cart') || '[]');
+const el = document.querySelector('.cart-count');
+if (el) el.textContent = cart.reduce((s,i)=>s+(i.qty||1),0);
+</script>
+</body>
+</html>

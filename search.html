@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>검색 – 필필컴퍼니</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .search-page { max-width: 1400px; margin: 0 auto; padding: 48px 24px 80px; }
+    .search-box { display: flex; gap: 0; margin-bottom: 40px; max-width: 600px; }
+    .search-input { flex: 1; background: var(--dark2); border: 1px solid var(--border); border-right: none; color: var(--cream); padding: 14px 18px; font-size: 14px; }
+    .search-input:focus { outline: none; border-color: var(--gold); }
+    .search-btn { background: var(--gold); border: 1px solid var(--gold); color: #000; padding: 0 24px; cursor: pointer; font-weight: 700; }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 1024px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .no-result { text-align: center; padding: 60px 0; color: #555; }
+  </style>
+</head>
+<body>
+<div class="topbar"><span>정품 인증 보장 · 개인정보 안전 보호</span></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap"><img src="logo.png" alt="필필컴퍼니" class="logo-img" /></a>
+    <nav class="gnb">
+      <a href="category.html?cat=all">전체상품</a>
+      <a href="category.html?cat=bag">가방</a>
+      <a href="category.html?cat=shoes">신발</a>
+      <a href="category.html?cat=clothing">의류</a>
+      <a href="category.html?cat=watch">시계</a>
+      <a href="notice.html">공지사항</a>
+      <a href="contact.html">고객센터</a>
+    </nav>
+    <div class="header-actions">
+      <a href="mypage.html" class="icon-btn" title="마이페이지">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="cart.html" class="icon-btn cart-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="search-page">
+  <div class="search-box">
+    <input type="text" id="searchInput" class="search-input" placeholder="상품명, 브랜드, 카테고리로 검색" />
+    <button class="search-btn" id="searchBtn">검색</button>
+  </div>
+  <p id="resultCount" style="font-size:13px;color:#666;margin-bottom:24px;"></p>
+  <div class="cat-grid" id="resultGrid"></div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner" style="grid-template-columns:1fr;">
+    <div class="footer-brand">
+      <img src="logo.png" alt="필필컴퍼니" class="footer-logo" />
+      <p class="footer-desc">최고의 퀄리티, 합리적인 가격 · 프리미엄 셀렉트 브랜드 스토어</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 필필컴퍼니 PREMIUM SELECT SHOP. All rights reserved.</p></div>
+</footer>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
+<script>
+function runSearch(q) {
+  const grid = document.getElementById('resultGrid');
+  const countEl = document.getElementById('resultCount');
+  if (!q) { grid.innerHTML = ''; countEl.textContent = ''; return; }
+  const lower = q.toLowerCase();
+  const results = PRODUCTS.filter(p =>
+    p.name.toLowerCase().includes(lower) ||
+    p.brand.toLowerCase().includes(lower) ||
+    p.sub.toLowerCase().includes(lower) ||
+    p.cat.toLowerCase().includes(lower)
+  );
+  countEl.textContent = `"${q}" 검색결과 ${results.length}건`;
+  grid.innerHTML = results.length
+    ? results.map(renderProductCard).join('')
+    : '<div class="no-result">검색 결과가 없습니다.</div>';
+}
+
+const params = new URLSearchParams(location.search);
+const initQ = params.get('q') || '';
+document.getElementById('searchInput').value = initQ;
+runSearch(initQ);
+
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const q = document.getElementById('searchInput').value.trim();
+  history.replaceState(null, '', `search.html?q=${encodeURIComponent(q)}`);
+  runSearch(q);
+});
+document.getElementById('searchInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('searchBtn').click();
+});
+</script>
+</body>
+</html>

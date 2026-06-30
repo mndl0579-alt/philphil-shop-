@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공지사항 – 필필컴퍼니</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .notice-page { max-width: 900px; margin: 0 auto; padding: 56px 24px 80px; }
+    .notice-page h1 { font-family: 'Noto Serif KR', serif; font-size: 28px; color: var(--cream); margin-bottom: 36px; }
+    .notice-list { border-top: 1px solid var(--border); }
+    .notice-row { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.15s; }
+    .notice-row:hover { background: rgba(200,169,110,0.03); padding-left: 8px; }
+    .notice-num { font-size: 12px; color: #444; min-width: 32px; }
+    .notice-badge { font-size: 10px; background: var(--gold); color: #000; padding: 2px 7px; font-weight: 700; align-self: center; white-space: nowrap; }
+    .notice-title { font-size: 14px; color: var(--cream); flex: 1; }
+    .notice-date { font-size: 12px; color: #555; white-space: nowrap; }
+  </style>
+</head>
+<body>
+<div class="topbar"><span>정품 인증 보장 · 개인정보 안전 보호</span></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap"><img src="logo.png" alt="필필컴퍼니" class="logo-img" /></a>
+    <nav class="gnb">
+      <a href="category.html?cat=all">전체상품</a>
+      <a href="category.html?cat=bag">가방</a>
+      <a href="category.html?cat=shoes">신발</a>
+      <a href="category.html?cat=clothing">의류</a>
+      <a href="category.html?cat=watch">시계</a>
+      <a href="notice.html" style="color:var(--gold)">공지사항</a>
+      <a href="contact.html">고객센터</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="icon-btn cart-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="notice-page">
+  <h1>공지사항</h1>
+  <div class="notice-list">
+    <div class="notice-row">
+      <span class="notice-badge">공지</span>
+      <span class="notice-title">필필컴퍼니 오픈 기념 이벤트 안내</span>
+      <span class="notice-date">2026.06.25</span>
+    </div>
+    <div class="notice-row">
+      <span class="notice-badge">공지</span>
+      <span class="notice-title">배송 지연 안내 – 주문량 폭주로 인해 2~3일 지연될 수 있습니다</span>
+      <span class="notice-date">2026.06.20</span>
+    </div>
+    <div class="notice-row">
+      <span class="notice-num">3</span>
+      <span class="notice-title">신상품 입고 안내 – 시즌 신상 가방·시계 라인 입고</span>
+      <span class="notice-date">2026.06.15</span>
+    </div>
+    <div class="notice-row">
+      <span class="notice-num">2</span>
+      <span class="notice-title">개인정보처리방침 업데이트 안내</span>
+      <span class="notice-date">2026.06.10</span>
+    </div>
+    <div class="notice-row">
+      <span class="notice-num">1</span>
+      <span class="notice-title">교환/환불 정책 안내</span>
+      <span class="notice-date">2026.06.01</span>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner" style="grid-template-columns:1fr;">
+    <div class="footer-brand">
+      <img src="logo.png" alt="필필컴퍼니" class="footer-logo" />
+      <p class="footer-desc">최고의 퀄리티, 합리적인 가격 · 프리미엄 셀렉트 브랜드 스토어</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 필필컴퍼니 PREMIUM SELECT SHOP. All rights reserved.</p></div>
+</footer>
+</body>
+</html>

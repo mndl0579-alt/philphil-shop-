@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주문/결제 – 필필컴퍼니</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .checkout-page { max-width: 900px; margin: 0 auto; padding: 56px 24px 100px; }
+    .checkout-page h1 { font-family: 'Noto Serif KR', serif; font-size: 26px; color: var(--cream); margin-bottom: 32px; }
+    .co-section { margin-bottom: 32px; }
+    .co-section h2 { font-size: 14px; color: var(--gold); letter-spacing: 0.05em; margin-bottom: 16px; font-family: 'Cormorant Garamond', serif; font-size:18px; }
+    .co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .co-field input, .co-field textarea { width: 100%; background: var(--dark2); border: 1px solid var(--border); color: var(--cream); padding: 12px 14px; font-size: 13px; }
+    .co-field input:focus, .co-field textarea:focus { outline: none; border-color: var(--gold); }
+    .co-field { margin-bottom: 10px; }
+    .co-field label { display: block; font-size: 11px; color: #888; margin-bottom: 5px; }
+    .order-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; color: #bbb; }
+    .pay-methods { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pay-method { flex: 1; min-width: 120px; border: 1px solid #333; padding: 14px; text-align: center; font-size: 13px; color: #888; cursor: pointer; transition: all 0.2s; }
+    .pay-method.selected { border-color: var(--gold); color: var(--gold); background: rgba(200,169,110,0.06); }
+    .total-row { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--border); margin-top: 12px; }
+    .total-row strong { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold); }
+    .btn-pay { width: 100%; padding: 16px; background: var(--gold); border: none; color: #000; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; cursor: pointer; }
+    .btn-pay:hover { background: var(--gold-light); }
+    @media (max-width: 600px) { .co-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="topbar"><span>정품 인증 보장 · 개인정보 안전 보호</span></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap"><img src="logo.png" alt="필필컴퍼니" class="logo-img" /></a>
+    <nav class="gnb">
+      <a href="category.html?cat=all">전체상품</a>
+      <a href="notice.html">공지사항</a>
+      <a href="contact.html">고객센터</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="icon-btn cart-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="checkout-page">
+  <h1>주문/결제</h1>
+
+  <div class="co-section">
+    <h2>주문 상품</h2>
+    <div id="orderItems"></div>
+  </div>
+
+  <div class="co-section">
+    <h2>배송 정보</h2>
+    <div class="co-grid">
+      <div class="co-field"><label>받는 분</label><input type="text" placeholder="홍길동" /></div>
+      <div class="co-field"><label>연락처</label><input type="tel" placeholder="010-0000-0000" /></div>
+    </div>
+    <div class="co-field"><label>주소</label><input type="text" placeholder="배송받을 주소를 입력해주세요" /></div>
+    <div class="co-field"><label>배송 요청사항 (선택)</label><textarea rows="2" placeholder="예: 부재 시 경비실에 맡겨주세요"></textarea></div>
+  </div>
+
+  <div class="co-section">
+    <h2>결제 수단</h2>
+    <div class="pay-methods">
+      <div class="pay-method selected" data-method="card">신용/체크카드</div>
+      <div class="pay-method" data-method="bank">실시간 계좌이체</div>
+      <div class="pay-method" data-method="vbank">무통장입금</div>
+    </div>
+  </div>
+
+  <div class="total-row">
+    <span>총 결제금액</span>
+    <strong id="totalPrice">₩0</strong>
+  </div>
+
+  <button class="btn-pay" id="payBtn">결제하기</button>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner" style="grid-template-columns:1fr;">
+    <div class="footer-brand">
+      <img src="logo.png" alt="필필컴퍼니" class="footer-logo" />
+      <p class="footer-desc">최고의 퀄리티, 합리적인 가격 · 프리미엄 셀렉트 브랜드 스토어</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 필필컴퍼니 PREMIUM SELECT SHOP. All rights reserved.</p></div>
+</footer>
+
+<script>
+const cart = JSON.parse(localStorage.getItem('pp_cart') || '[]');
+const orderItemsEl = document.getElementById('orderItems');
+const totalEl = document.getElementById('totalPrice');
+const el = document.querySelector('.cart-count');
+if (el) el.textContent = cart.reduce((s,i)=>s+(i.qty||1),0);
+
+if (cart.length === 0) {
+  orderItemsEl.innerHTML = '<p style="color:#555;font-size:13px;">장바구니가 비어있습니다. <a href="category.html?cat=all" style="color:var(--gold)">쇼핑 계속하기</a></p>';
+  document.getElementById('payBtn').disabled = true;
+} else {
+  let total = 0;
+  orderItemsEl.innerHTML = cart.map(item => {
+    const price = parseInt(String(item.price).replace(/,/g, '')) * (item.qty || 1);
+    total += price;
+    return `<div class="order-item"><span>${item.brand} ${item.name} x ${item.qty || 1}</span><span>₩${price.toLocaleString()}</span></div>`;
+  }).join('');
+  totalEl.textContent = '₩' + total.toLocaleString();
+}
+
+document.querySelectorAll('.pay-method').forEach(m => {
+  m.addEventListener('click', () => {
+    document.querySelectorAll('.pay-method').forEach(x => x.classList.remove('selected'));
+    m.classList.add('selected');
+  });
+});
+
+document.getElementById('payBtn').addEventListener('click', () => {
+  // 실제 서비스에서는 여기서 PG(결제대행사) 연동 API를 호출합니다.
+  // 데모 버전에서는 결제 완료 페이지로 이동만 처리합니다.
+  localStorage.setItem('pp_last_order', JSON.stringify(cart));
+  localStorage.removeItem('pp_cart');
+  location.href = 'order-complete.html';
+});
+</script>
+</body>
+</html>
